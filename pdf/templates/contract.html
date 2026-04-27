@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body { font-family: DejaVu Sans, sans-serif; padding: 24px; }
+      h1 { margin-bottom: 2px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+      td, th { border: 1px solid #555; padding: 8px; text-align: left; }
+    </style>
+  </head>
+  <body>
+    <h1>Excursion Booking Contract</h1>
+    <p><strong>Provider:</strong> {{ company_name }}</p>
+    <p><strong>Booking ID:</strong> {{ booking.id }}</p>
+    <table>
+      <tr><th>User</th><td>{{ user.full_name }}</td></tr>
+      <tr><th>Phone</th><td>{{ user.phone }}</td></tr>
+      <tr><th>Excursion</th><td>{{ excursion.title }}</td></tr>
+      <tr><th>Date</th><td>{{ booking.excursion_date }}</td></tr>
+      <tr><th>Route</th><td>{{ excursion.route }}</td></tr>
+      <tr><th>Persons</th><td>{{ booking.persons }}</td></tr>
+      <tr><th>Price (per person)</th><td>{{ excursion.price }}</td></tr>
+      <tr><th>Total</th><td>{{ excursion.price * booking.persons }}</td></tr>
+      <tr><th>Signature</th><td>{{ booking.signature_text or "No signature text" }}</td></tr>
+    </table>
+  </body>
+</html>
